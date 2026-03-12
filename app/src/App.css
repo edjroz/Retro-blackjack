@@ -182,6 +182,24 @@ body {
   margin-top: auto;
 }
 
+.retro-bottom-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+}
+
+.retro-mute-corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  font-size: 7px;
+  padding: 4px 6px;
+  min-height: 28px;
+}
+
 /* Bet grid */
 .retro-bet-grid {
   display: grid;
