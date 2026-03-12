@@ -1,7 +1,7 @@
 {
-  "name": "solana-blackjack",
+  "name": "retro-blackjack",
   "version": "0.1.0",
-  "description": "On-chain Blackjack on Solana with Anchor",
+  "description": "On-chain Retro Blackjack on Solana with Anchor",
   "scripts": {
     "test": "anchor test"
   },

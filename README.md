@@ -1,6 +1,6 @@
-# Solana Blackjack
+# Retro Blackjack
 
-On-chain Blackjack dApp built with Anchor on Solana, featuring a Game Boy-era
+On-chain Retro Blackjack dApp built with Anchor on Solana, featuring a Game Boy-era
 pixel art frontend.
 
 ## Status
