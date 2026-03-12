@@ -9,6 +9,7 @@ import { useSession } from "../hooks/useSession";
 import { useEscrow } from "../hooks/useEscrow";
 import { usePalette } from "../hooks/usePalette";
 import { useAudio } from "../hooks/useAudio";
+import { AudioPanel } from "./AudioPanel";
 import { cardName, handValue } from "../lib/cardUtils";
 import { explorerTxUrl } from "../lib/explorer";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
@@ -57,7 +58,12 @@ export function GameScreen() {
   const { ensureHouseConfig, houseVaultBalance, refreshHouseBalance, tipHouse } = useHouseConfig();
   const { history, stats, addResult } = useGameHistory();
   const { palette, cyclePalette } = usePalette();
-  const { isMuted, toggleMute, play } = useAudio();
+  const { bgmVol, sfxVol, setBgmVol, setSfxVol, play, startMusic } = useAudio();
+
+  const audioPanel = (pos: "bottom" | "corner") => (
+    <AudioPanel bgmVol={bgmVol} sfxVol={sfxVol}
+      onBgmChange={setBgmVol} onSfxChange={setSfxVol} position={pos} />
+  );
   const {
     sessionKeypair,
     sessionPda,
@@ -114,6 +120,7 @@ export function GameScreen() {
   };
 
   const handleConnect = async () => {
+    startMusic();
     setMessage("Setting up...");
     if (!houseConfigChecked.current) {
       const ok = await ensureHouseConfig();
@@ -580,8 +587,7 @@ export function GameScreen() {
             palette={palette}
             onCyclePalette={cyclePalette}
             hasHistory={history.length > 0}
-            isMuted={isMuted}
-            onToggleMute={toggleMute}
+            audioPanel={audioPanel("bottom")}
           />
         )}
 
@@ -619,8 +625,7 @@ export function GameScreen() {
             onDepositCancel={() => { setShowDeposit(false); setShowNumpad(false); setDepositAmount(""); }}
             numpadIdx={numpadIdx}
             setNumpadIdx={setNumpadIdx}
-            isMuted={isMuted}
-            onToggleMute={toggleMute}
+            audioPanel={audioPanel("bottom")}
           />
         )}
 
@@ -633,8 +638,7 @@ export function GameScreen() {
             isLoading={isLoading}
             message={message}
             escrowBalance={escrowBalance}
-            isMuted={isMuted}
-            onToggleMute={toggleMute}
+            audioPanel={audioPanel("corner")}
           />
         )}
 
@@ -648,8 +652,7 @@ export function GameScreen() {
             message={message}
             dealerRevealed={dealerRevealed}
             setDealerRevealed={setDealerRevealed}
-            isMuted={isMuted}
-            onToggleMute={toggleMute}
+            audioPanel={audioPanel("corner")}
           />
         )}
 
@@ -758,8 +761,7 @@ function TitleScreen({
   palette,
   onCyclePalette,
   hasHistory,
-  isMuted,
-  onToggleMute,
+  audioPanel,
 }: {
   connected: boolean;
   onPlay: () => void;
@@ -769,8 +771,7 @@ function TitleScreen({
   palette: string;
   onCyclePalette: () => void;
   hasHistory: boolean;
-  isMuted: boolean;
-  onToggleMute: () => void;
+  audioPanel: React.ReactNode;
 }) {
   return (
     <div className="retro-frame">
@@ -812,9 +813,7 @@ function TitleScreen({
         <button className="retro-btn retro-btn-small" onClick={onCyclePalette}>
           THEME: {palette.toUpperCase()}
         </button>
-        <button className="retro-btn retro-btn-small" onClick={onToggleMute}>
-          ♪ {isMuted ? "OFF" : "ON"}
-        </button>
+        {audioPanel}
       </div>
     </div>
   );
@@ -853,8 +852,7 @@ function BetScreen({
   onDepositCancel,
   numpadIdx,
   setNumpadIdx,
-  isMuted,
-  onToggleMute,
+  audioPanel,
 }: {
   balance: number;
   escrowBalance: number;
@@ -888,8 +886,7 @@ function BetScreen({
   onDepositCancel: () => void;
   numpadIdx: number;
   setNumpadIdx: React.Dispatch<React.SetStateAction<number>>;
-  isMuted: boolean;
-  onToggleMute: () => void;
+  audioPanel: React.ReactNode;
 }) {
   const bets = [0.01, 0.05, 0.1, 0.5, 1];
   const maxBettable = Math.max(escrowBalance, balance);
@@ -1092,9 +1089,7 @@ function BetScreen({
         <button className="retro-btn retro-btn-small" onClick={onCyclePalette}>
           THEME: {palette.toUpperCase()}
         </button>
-        <button className="retro-btn retro-btn-small" onClick={onToggleMute}>
-          ♪ {isMuted ? "OFF" : "ON"}
-        </button>
+        {audioPanel}
       </div>
     </div>
   );
@@ -1108,8 +1103,7 @@ function PlayingScreen({
   isLoading,
   message,
   escrowBalance,
-  isMuted,
-  onToggleMute,
+  audioPanel,
 }: {
   gameState: GameState;
   onHit: () => void;
@@ -1118,8 +1112,7 @@ function PlayingScreen({
   isLoading: boolean;
   message: string;
   escrowBalance: number;
-  isMuted: boolean;
-  onToggleMute: () => void;
+  audioPanel: React.ReactNode;
 }) {
   const playerHand = gameState.playerHand.slice(0, gameState.playerHandLen);
   const dealerUp = cardName(gameState.dealerHand[0]);
@@ -1130,9 +1123,9 @@ function PlayingScreen({
 
   return (
     <div className="retro-frame" style={{ position: "relative" }}>
-      <button className="retro-btn retro-btn-small retro-mute-corner" onClick={onToggleMute}>
-        ♪ {isMuted ? "OFF" : "ON"}
-      </button>
+      <div className="retro-audio-corner">
+        {audioPanel}
+      </div>
       <div className="retro-table">
         <div className="retro-hand-area">
           <div className="retro-label">DEALER</div>
@@ -1211,8 +1204,7 @@ function ResultScreen({
   message,
   dealerRevealed,
   setDealerRevealed,
-  isMuted,
-  onToggleMute,
+  audioPanel,
 }: {
   gameState: GameState;
   statusKey: string;
@@ -1222,8 +1214,7 @@ function ResultScreen({
   message: string;
   dealerRevealed: boolean;
   setDealerRevealed: (v: boolean) => void;
-  isMuted: boolean;
-  onToggleMute: () => void;
+  audioPanel: React.ReactNode;
 }) {
   const playerHand = gameState.playerHand.slice(0, gameState.playerHandLen);
   const dealerHand = gameState.dealerHand.slice(0, gameState.dealerHandLen);
@@ -1262,9 +1253,9 @@ function ResultScreen({
 
   return (
     <div className="retro-frame" style={{ position: "relative" }}>
-      <button className="retro-btn retro-btn-small retro-mute-corner" onClick={onToggleMute}>
-        ♪ {isMuted ? "OFF" : "ON"}
-      </button>
+      <div className="retro-audio-corner">
+        {audioPanel}
+      </div>
       <div className="retro-table">
         <div className="retro-hand-area">
           <div className="retro-label">DEALER ({dealerRevealed ? dv : "?"})</div>
