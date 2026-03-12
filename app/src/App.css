@@ -1,0 +1,852 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --retro-lightest: #9bbc0f;
+  --retro-light: #8bac0f;
+  --retro-dark: #306230;
+  --retro-darkest: #0f380f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #2a2a2a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* Retro outer shell */
+.retro-container {
+  background: #b0b0b0;
+  border-radius: 16px 16px 80px 16px;
+  padding: 32px;
+  box-shadow: 4px 4px 0 #888, -2px -2px 0 #ddd;
+  width: clamp(300px, 95vw, 720px);
+}
+
+/* Screen area */
+.retro-screen {
+  background: var(--retro-darkest);
+  border: 4px solid #555;
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: inset 2px 2px 0 #333, inset -2px -2px 0 #777;
+}
+
+.retro-frame {
+  background: var(--retro-lightest);
+  color: var(--retro-darkest);
+  min-height: 540px;
+  overflow: hidden;
+  padding: clamp(12px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Screen fade transitions */
+.retro-screen-content {
+  animation: fadeIn 200ms ease-out both;
+  height: 100%;
+}
+
+.retro-fade-in {
+  animation: fadeIn 200ms ease-out both;
+}
+
+.retro-fade-out {
+  animation: fadeOut 200ms ease-in both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Title screen */
+.retro-title {
+  text-align: center;
+  font-size: clamp(16px, 4vw, 22px);
+  margin-top: 12px;
+  letter-spacing: 3px;
+}
+
+.retro-suits {
+  text-align: center;
+  font-size: 24px;
+  margin: 24px 0;
+  letter-spacing: 12px;
+}
+
+.retro-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.retro-subtitle {
+  font-size: 12px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.retro-balance {
+  font-size: 11px;
+  text-align: center;
+  padding: 8px;
+  background: var(--retro-light);
+  border: 2px solid var(--retro-dark);
+}
+
+.retro-stats {
+  font-size: 9px;
+  text-align: center;
+  padding: 6px;
+  color: var(--retro-dark);
+}
+
+/* Buttons */
+.retro-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--retro-light);
+  color: var(--retro-darkest);
+  border: 2px solid var(--retro-dark);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.1s;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background: var(--retro-darkest);
+  color: var(--retro-lightest);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.retro-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.retro-btn-primary {
+  background: var(--retro-dark);
+  color: var(--retro-lightest);
+  border-color: var(--retro-darkest);
+  font-size: 12px;
+  padding: 12px 18px;
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background: var(--retro-darkest);
+}
+
+.retro-btn-small {
+  font-size: 8px;
+  padding: 8px 10px;
+  min-height: 36px;
+}
+
+.retro-palette-btn {
+  align-self: center;
+  margin-top: auto;
+}
+
+/* Bet grid */
+.retro-bet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+  position: relative;
+}
+
+/* Table / playing area */
+.retro-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background: var(--retro-dark);
+  border: 2px solid var(--retro-darkest);
+  padding: 16px;
+  border-radius: 2px;
+}
+
+.retro-hand-area {
+  padding: 8px 0;
+}
+
+.retro-label {
+  font-size: 11px;
+  color: var(--retro-lightest);
+  margin-bottom: 8px;
+}
+
+.retro-cards {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.retro-card {
+  background: var(--retro-lightest);
+  color: var(--retro-darkest);
+  border: 2px solid var(--retro-darkest);
+  padding: 12px 8px;
+  font-size: 14px;
+  min-width: 48px;
+  text-align: center;
+  border-radius: 3px;
+}
+
+.retro-card-back {
+  background: var(--retro-dark);
+  color: var(--retro-light);
+  border-color: var(--retro-lightest);
+}
+
+/* Card deal animation */
+.retro-card-deal {
+  animation: cardDeal 0.4s ease-out both;
+}
+
+@keyframes cardDeal {
+  0% {
+    opacity: 0;
+    transform: translate(120px, -40px) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(0, -5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Card flip-in for dealer reveal */
+.retro-card-flip-in {
+  animation: cardFlip 0.5s ease-in-out both;
+}
+
+@keyframes cardFlip {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.retro-divider {
+  height: 2px;
+  background: var(--retro-lightest);
+  margin: 4px 0;
+  opacity: 0.5;
+}
+
+.retro-bet-display {
+  font-size: 11px;
+  text-align: center;
+  padding: 8px;
+}
+
+/* Dialogue box */
+.retro-dialogue {
+  background: var(--retro-lightest);
+  border: 2px solid var(--retro-darkest);
+  border-radius: 2px;
+  padding: 14px;
+  text-align: center;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.retro-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Result */
+.retro-result {
+  font-size: 18px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.retro-result-win {
+  color: var(--retro-darkest);
+  animation: blink 0.5s ease-in-out 3;
+}
+
+.retro-result-lose {
+  color: var(--retro-dark);
+}
+
+.retro-result-push {
+  color: var(--retro-dark);
+}
+
+.retro-payout {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: var(--retro-dark);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Screen shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-4px); }
+  20% { transform: translateX(4px); }
+  30% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  50% { transform: translateX(-2px); }
+  60% { transform: translateX(2px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+
+.retro-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* Card celebration bounce */
+@keyframes cardCelebrate {
+  0% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-8px) rotate(-3deg); }
+  40% { transform: translateY(0) rotate(0deg); }
+  60% { transform: translateY(-4px) rotate(2deg); }
+  80% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.retro-card-celebrate {
+  animation: cardCelebrate 0.6s ease-in-out both;
+}
+
+/* Input (fallback for future forms) */
+.retro-input {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--retro-lightest);
+  color: var(--retro-darkest);
+  border: 2px solid var(--retro-dark);
+  padding: 8px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  min-height: 44px;
+}
+.retro-input:focus {
+  border-color: var(--retro-darkest);
+}
+.retro-input::placeholder {
+  color: var(--retro-dark);
+  opacity: 0.5;
+}
+
+/* Betting content area — fills frame without growing it */
+.retro-betting-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Deposit/tip/bet form layout — matches frame gap */
+.retro-deposit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.retro-deposit-form:has(.retro-numpad) {
+  gap: 8px;
+}
+
+/* Numpad */
+.retro-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin: 0 auto;
+}
+.retro-numpad .retro-btn {
+  padding: 4px;
+  min-height: 28px;
+  font-size: 10px;
+}
+
+/* Deposit amount display */
+.retro-deposit-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  text-align: center;
+  padding: 4px 12px;
+  margin: 0 auto;
+  background: var(--retro-light);
+  border: 2px solid var(--retro-dark);
+  color: var(--retro-darkest);
+}
+
+/* Error */
+.retro-error {
+  background: #800;
+  color: #fcc;
+  font-size: 10px;
+  padding: 8px;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* Wallet button override */
+.retro-wallet-btn .wallet-adapter-button {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 12px !important;
+  background: var(--retro-dark) !important;
+  color: var(--retro-lightest) !important;
+  border: 2px solid var(--retro-darkest) !important;
+  border-radius: 0 !important;
+  padding: 14px 22px !important;
+  height: auto !important;
+}
+
+.retro-wallet-btn .wallet-adapter-button:hover {
+  background: var(--retro-darkest) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  font-family: 'Press Start 2P', monospace !important;
+}
+
+/* Thinking dots */
+.retro-thinking-dots span {
+  animation: dotBlink 1.2s infinite;
+  font-size: inherit;
+}
+
+.retro-thinking-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.retro-thinking-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotBlink {
+  0%, 60%, 100% { opacity: 1; }
+  30% { opacity: 0; }
+}
+
+/* Chip toss animation */
+.retro-chip-toss {
+  position: absolute;
+  font-size: 24px;
+  color: var(--retro-darkest);
+  animation: chipArc 0.4s ease-in forwards;
+  pointer-events: none;
+  left: 50%;
+  bottom: 0;
+}
+
+@keyframes chipArc {
+  0% {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -60px) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -100px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Win particles */
+.retro-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.retro-particle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--retro-darkest);
+  animation: particleFall 1.2s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.retro-particle:nth-child(odd) {
+  background: var(--retro-dark);
+}
+
+@keyframes particleFall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), 200px);
+    opacity: 0;
+  }
+}
+
+/* Keyboard hints */
+.retro-keyhints {
+  display: block;
+  font-size: 7px;
+  opacity: 0.6;
+  margin-top: 2px;
+  text-align: center;
+}
+
+@media (hover: none) {
+  .retro-keyhints {
+    display: none;
+  }
+}
+
+/* ---- History Screen ---- */
+.retro-history-list {
+  overflow-y: auto;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  border: 2px solid var(--retro-dark);
+  padding: 8px;
+  background: var(--retro-light);
+}
+
+.retro-history-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--retro-dark);
+}
+
+.retro-history-entry:last-child {
+  border-bottom: none;
+}
+
+.retro-history-date {
+  min-width: 48px;
+  color: var(--retro-dark);
+}
+
+.retro-history-badge {
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+  padding: 2px 4px;
+  border: 1px solid var(--retro-darkest);
+}
+
+.retro-badge-win {
+  background: var(--retro-darkest);
+  color: var(--retro-lightest);
+}
+
+.retro-badge-loss {
+  background: var(--retro-dark);
+  color: var(--retro-lightest);
+}
+
+.retro-badge-push {
+  background: var(--retro-light);
+  color: var(--retro-darkest);
+}
+
+.retro-history-bet {
+  min-width: 60px;
+}
+
+.retro-history-payout {
+  min-width: 48px;
+  text-align: right;
+}
+
+.retro-history-tx {
+  color: var(--retro-darkest);
+  text-decoration: underline;
+  font-size: 7px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.retro-history-tx:hover {
+  color: var(--retro-dark);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 520px) {
+  .retro-container {
+    padding: 16px;
+    border-radius: 12px 12px 48px 12px;
+  }
+
+  .retro-frame {
+    font-size: 10px;
+    min-height: 420px;
+  }
+
+  .retro-title {
+    font-size: 16px;
+  }
+
+  .retro-suits {
+    font-size: 18px;
+    letter-spacing: 8px;
+  }
+
+  .retro-card {
+    padding: 8px 6px;
+    font-size: 11px;
+    min-width: 38px;
+  }
+
+  .retro-bet-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .retro-result {
+    font-size: 14px;
+  }
+
+  .retro-label {
+    font-size: 9px;
+  }
+
+  .retro-balance {
+    font-size: 9px;
+  }
+
+  .retro-history-list {
+    max-height: 280px;
+  }
+
+  .retro-history-entry {
+    font-size: 7px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .retro-bet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .retro-card {
+    padding: 6px 4px;
+    font-size: 10px;
+    min-width: 32px;
+  }
+
+  .retro-cards {
+    gap: 4px;
+  }
+
+  .retro-actions {
+    gap: 6px;
+  }
+
+  .retro-history-list {
+    max-height: 220px;
+  }
+
+  .retro-history-date {
+    display: none;
+  }
+}
+
+/* ---- D-pad selected bet ---- */
+.retro-btn-selected {
+  outline: 3px solid var(--retro-darkest);
+  outline-offset: -3px;
+  background: var(--retro-darkest);
+  color: var(--retro-lightest);
+}
+
+/* ---- D-pad Overlay ---- */
+.retro-dpad-overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 16px 24px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .retro-dpad-overlay {
+    display: flex;
+  }
+  .retro-frame {
+    padding-bottom: 120px;
+  }
+}
+
+.retro-dpad {
+  display: grid;
+  grid-template-columns: 44px 44px 44px;
+  grid-template-rows: 44px 44px 44px;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.retro-dpad-btn {
+  background: var(--retro-darkest);
+  opacity: 0.6;
+  border: none;
+  border-radius: 2px;
+  color: var(--retro-lightest);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.retro-dpad-btn:active {
+  opacity: 1;
+  transform: scale(0.92);
+}
+
+.retro-dpad-btn:disabled {
+  opacity: 0.2;
+}
+
+/* Cross shape: only show up/down/left/right + center */
+.retro-dpad-btn.dpad-up    { grid-column: 2; grid-row: 1; }
+.retro-dpad-btn.dpad-left  { grid-column: 1; grid-row: 2; }
+.retro-dpad-btn.dpad-center { grid-column: 2; grid-row: 2; background: var(--retro-dark); opacity: 0.4; }
+.retro-dpad-btn.dpad-right { grid-column: 3; grid-row: 2; }
+.retro-dpad-btn.dpad-down  { grid-column: 2; grid-row: 3; }
+
+.retro-ab-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: rotate(-15deg);
+  pointer-events: auto;
+}
+
+.retro-ab-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--retro-darkest);
+  opacity: 0.6;
+  border: none;
+  color: var(--retro-lightest);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+}
+
+.retro-ab-btn:active {
+  opacity: 1;
+  transform: scale(0.92);
+}
+
+.retro-ab-btn:disabled {
+  opacity: 0.2;
+}
+
+.retro-dpad-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--retro-lightest);
+  opacity: 0.8;
+}
+
+@media (hover: none) and (max-width: 520px) {
+  .retro-dpad {
+    grid-template-columns: 36px 36px 36px;
+    grid-template-rows: 36px 36px 36px;
+  }
+  .retro-ab-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 8px;
+  }
+  .retro-dpad-overlay {
+    padding: 12px 16px;
+  }
+}

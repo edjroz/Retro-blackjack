@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+target/debug/
+target/release/
+target/sbpf-solana-solana/
+target/deploy/*.so
+target/flycheck*
+app/dist/
+app/dist-ssr/
+
+# Solana test validator
+test-ledger/
+.anchor/test-ledger/
+.anchor/program-logs/
+
+# Keypairs (secrets)
+target/deploy/*-keypair.json
+
+# Environment / secrets
+.env
+.env.*
+*.local
+
+# OS / editor
+.DS_Store
+*.sw?
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Lock files (root — app/ has its own)
+# package-lock.json is kept for reproducibility
